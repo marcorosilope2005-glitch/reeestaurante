@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #111;
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+section {
+  padding: 100px 20px;
+}
+
+.hero {
+  color: white;
+  text-align: center;
+  padding: 200px 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.services-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  width: 300px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.gallery img,
+.menu img {
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background: #1f4e63;
+  color: white;
+}
+
+button:hover {
+  background: #163847;
+}
+</style>
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #111;
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+section {
+  padding: 100px 20px;
+}
+
+.hero {
+  color: white;
+  text-align: center;
+  padding: 200px 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.services-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  width: 300px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.gallery img,
+.menu img {
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background: #1f4e63;
+  color: white;
+}
+
+button:hover {
+  background: #163847;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <img id="logo" src="" alt="logo" height="40">
+  <nav>
+    <a href="#services">Servicios</a>
+    <a href="#menu">Menú</a>
+    <a href="#reviews">Reseñas</a>
+    <a href="#contact">Contáctanos</a>
+  </nav>
+</header>
+
+<section id="hero" class="hero">
+  <h1 id="hero-title"></h1>
+  <p id="hero-subtitle"></p>
+</section>
+
+<section id="services">
+  <h2 id="services-title"></h2>
+  <div class="services-grid" id="services-container"></div>
+</section>
+
+<section id="menu">
+  <h2>Menú</h2>
+  <div class="menu" id="menu-container"></div>
+</section>
+
+<section id="gallery">
+  <h2 id="gallery-slogan"></h2>
+  <div class="gallery" id="gallery-container"></div>
+</section>
+
+<section id="reviews">
+  <h2>Reseñas</h2>
+  <div id="reviews-container"></div>
+</section>
+
+<section id="contact">
+  <h2>Contacto</h2>
+  <button id="call-btn"></button>
+  <iframe id="map"></iframe>
+</section>
+
+<script src="config.js"></script>
+
+<script>
+document.getElementById("logo").src = SITE_CONFIG.header.logo;
+
+const hero = SITE_CONFIG.hero;
+document.getElementById("hero").style.backgroundImage = `url(${hero.backgroundImage})`;
+document.getElementById("hero-title").textContent = hero.title;
+document.getElementById("hero-subtitle").textContent = hero.subtitle;
+
+document.getElementById("services-title").textContent = SITE_CONFIG.services.title;
+const servicesContainer = document.getElementById("services-container");
+SITE_CONFIG.services.items.forEach(item => {
+  servicesContainer.innerHTML += `
+  <div class="card">
+    <img src="${item.image}" width="100%">
+    <h3>${item.name}</h3>
+    <p>${item.description}</p>
+  </div>`;
+});
+
+const menuContainer = document.getElementById("menu-container");
+SITE_CONFIG.menu.images.forEach(img => {
+  menuContainer.innerHTML += `<img src="${img}">`;
+});
+
+document.getElementById("gallery-slogan").textContent = SITE_CONFIG.gallery.slogan;
+const galleryContainer = document.getElementById("gallery-container");
+SITE_CONFIG.gallery.images.forEach(img => {
+  galleryContainer.innerHTML += `<img src="${img}">`;
+});
+
+const reviewsContainer = document.getElementById("reviews-container");
+SITE_CONFIG.reviews.forEach(r => {
+  reviewsContainer.innerHTML += `
+  <div class="card">
+    <p>${r.text}</p>
+    <img src="${r.stars}" width="120">
+  </div>`;
+});
+
+const contact = SITE_CONFIG.contact;
+const callBtn = document.getElementById("call-btn");
+callBtn.textContent = "Reservar: " + contact.phone;
+callBtn.onclick = () => window.location.href = `tel:${contact.phone}`;
+document.getElementById("map").src = contact.googleMapsEmbed;
+</script>
+
+</body>
+</html>
